@@ -1,0 +1,59 @@
+# Формат сообщений должен совпадать со значением text-format в кфг
+
+prefix: "<gray>[<gradient:light_purple:aqua>RaveEvents</gradient>]</gray> "
+
+# Отправляется за 30 минут до ивента, название ивента ещё не раскрывается
+# Плейсхолдер {type} - тип ивента (Обычный / Редкий / Экстремальный)
+announce-30min: "\n<yellow>Через 30 минут начнётся <bold>{type}</bold> ивент!\n"
+
+# Отправляется за 15 минут до ивента, название уже известно
+# Плейсхолдеры {type} - тип, {name} - название ивента
+announce-15min: "\n<yellow>Через 15 минут начнётся <bold>{type}</bold> ивент <aqua>{name}</aqua>!\n"
+
+# Отправляется за 5 минут до ивента
+announce-5min: "\n<red>Через 5 минут начнётся <bold>{type}</bold> ивент <aqua>{name}</aqua>!\n"
+
+# Сообщение о старте/спавне ивента отправляет сам ивент (start-broadcast в его секции),
+# поэтому общего event-start здесь нет.
+
+# Отправляется всем игрокам когда ивент завершился
+event-end: "\n<gray>Ивент <aqua>{name}</aqua> завершён.\n"
+
+# Ответы на команды
+no-permission: "<red>У вас нет прав для выполнения этой команды."
+reload-success: "<green>Конфигурация и данные успешно перезагружены."
+status-no-event: "<gray>Активных ивентов нет."
+status-active: "<gray>Активный ивент: <aqua>{name}</aqua> <gray>(<yellow>{type}</yellow><gray>) на координатах <yellow>{x} {y} {z}</yellow>"
+drop-no-item: "<red>Вы должны держать предмет в руке."
+drop-added: "<green>Предмет успешно добавлен в дроп <aqua>#{id}</aqua> (Шанс: <yellow>{chance}%</yellow>, Кол-во: <yellow>{count}</yellow>)."
+
+airdrop:
+  # Отправляется игроку который первым кликнул по бочке
+  opening-started: "<yellow>Вы начали открывать аирдроп! Подождите пока он откроется."
+  # Отправляется если игрок пытается открыть бочку пока идёт таймер
+  still-opening: "<red>Аирдроп ещё открывается, подождите!"
+  events:
+    airdrop:
+      # Плейсхолдеры {x} {y} {z} - координаты появившегося аирдропа
+      start-broadcast: "\n<green>Аирдроп появился на координатах <yellow>{x} {y} {z}<green>!\n"
+      opening-broadcast: "\n<yellow>Игрок <aqua>{player}</aqua> начал открывать аирдроп!\n"
+      opened-broadcast: "\n<green>Аирдроп на координатах <yellow>{x} {y} {z}</yellow> открыт! Можно лутать!\n"
+
+lighthouse:
+  # Отправляется игроку когда он получает деньги
+  reward-received: "<green>Маяк выдал вам <gold>{amount}$</gold>!"
+  events:
+    lighthouse:
+      # Плейсхолдеры {x} {y} {z} - координаты маяка
+      start-broadcast: "\n<aqua>Загадочный маяк появился на координатах <yellow>{x} {y} {z}</yellow>!\n"
+      # Отправляется когда маяк активировался и начал раздавать деньги
+      activated-broadcast: "\n<green>Маяк на координатах <yellow>{x} {y} {z}</yellow> активирован! Стойте рядом чтобы получать деньги!\n"
+      end-broadcast: "\n<aqua>Загадочный маяк на координатах <yellow>{x} {y} {z}</yellow> исчез!\n"
+
+earthgift:
+  events:
+    earthgift:
+      # Плейсхолдеры {x} {y} {z} - координаты
+      start-broadcast: "\n<aqua>Дары земли появились на координатах <yellow>{x} {y} {z}</yellow>!\n"
+      end-broadcast: "\n<aqua>Дары земли закончились!</aqua>\n"
+

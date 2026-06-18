@@ -1,0 +1,24 @@
+name: RaveEvents
+version: '${project.version}'
+main: me.imfriendlyy.raveevents.RaveEventsPlugin
+api-version: '1.21'
+description: Event plugin for Rave servers
+authors: [ ImFriendlyy ]
+softdepend:
+  - Vault
+libraries:
+  - com.zaxxer:HikariCP:5.1.0
+  - org.xerial:sqlite-jdbc:3.46.1.3
+  - com.mysql:mysql-connector-j:9.1.0
+
+commands:
+  raveevents:
+    description: RaveEvents main command
+    aliases: [ re, rave ]
+    usage: /raveevents <reload|status>
+    permission: raveevents.admin
+
+permissions:
+  raveevents.admin:
+    description: Access to all RaveEvents admin commands
+    default: op
